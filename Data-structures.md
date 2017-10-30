@@ -60,31 +60,31 @@ typedef struct stree_s
 ```C
 typedef struct gnode_s
 {
-  char * label;                   /* node label */
-  double length;                  /* length of branch between node and its parent */
-  double time;                    /* node age */
-  double old_time;                /* storage space for old time */
-  struct gnode_s * left;          /* pointer to left child node */
-  struct gnode_s * right;         /* pointer to right child node */
-  struct gnode_s * parent;        /* pointer to parent node */
-  unsigned int leaves;            /* number of tips (leaf nodes) in current subtree */
+  char * label;                /* node label */
+  double length;               /* length of branch between node and its parent */
+  double time;                 /* node age */
+  double old_time;             /* storage space for old time */
+  struct gnode_s * left;       /* pointer to left child node */
+  struct gnode_s * right;      /* pointer to right child node */
+  struct gnode_s * parent;     /* pointer to parent node */
+  unsigned int leaves;         /* number of tips (leaf nodes) in current subtree */
 
-  void * data;                    /* arbitrary data (currently not used) */
+  void * data;                 /* arbitrary data (currently not used) */
 
-  snode_t * pop;                  /* pointer to species population (species tree node) */
-  snode_t * old_pop;              /* storage space for old pop */
+  snode_t * pop;               /* pointer to species population (species tree node) */
+  snode_t * old_pop;           /* storage space for old pop */
 
   
-  dlist_item_t * event;           /* pointer to the dlist item this node is wrapped into */
+  dlist_item_t * event;        /* pointer to the dlist item this node is wrapped into */
 
-  unsigned int node_index;        /* index of current node in gtree_t nodes array */
-  unsigned int clv_valid;         /* flag whether CLV needs update (currently not used) */
+  unsigned int node_index;     /* index of current node in gtree_t nodes array */
+  unsigned int clv_valid;      /* flag whether CLV needs update (currently not used) */
 
-  unsigned int clv_index;         /* index of CLV buffer associated with current node */
-  int scaler_index;               /* index of CLV scaler associated with current node */
-  unsigned int pmatrix_index;     /* index of pmatrix associated with current branch length */
+  unsigned int clv_index;      /* index of CLV buffer associated with current node */
+  int scaler_index;            /* index of CLV scaler associated with current node */
+  unsigned int pmatrix_index;  /* index of pmatrix associated with current branch length */
 
-  int mark;                       /* bitmask for indicating node attributes */
+  int mark;                    /* bitmask for indicating node attributes */
 
 } gnode_t;
 ```
