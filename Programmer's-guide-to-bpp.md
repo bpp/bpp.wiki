@@ -1,5 +1,9 @@
 Here, you can get a brief description and documentation of the various structures used in implementing bpp.
 
+* [Data structures](https://github.com/xflouris/bpp/wiki/Data-structures)
+  * [Species tree](https://github.com/xflouris/bpp/wiki/Data-structures#species-tree)
+  * [Gene tree](https://github.com/xflouris/bpp/wiki/Data-structures#gene-tree)
+
 ### Example run with valgrind
 
 ```bash
