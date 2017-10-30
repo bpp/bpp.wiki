@@ -4,7 +4,7 @@ Here, you can get a brief description and documentation of the various structure
   * [Species tree](https://github.com/xflouris/bpp/wiki/Data-structures#species-tree)
   * [Gene tree](https://github.com/xflouris/bpp/wiki/Data-structures#gene-tree)
 * [Methods description](https://github.com/xflouris/bpp/wiki/Methods-description)
-  * [01 - Inference of species tree when assignments specified by user](https://github.com/xflouris/bpp/wiki/Methods-description#01-Inference-of-species-tree-when-assignments-specified-by-user)
+  * [01 - Inference of species tree when assignments specified by user](https://github.com/xflouris/bpp/wiki/Methods-description#01---inference-of-species-tree-when-assignments-specified-by-user)
 ### Example run with valgrind
 
 ```bash
