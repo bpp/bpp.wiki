@@ -90,15 +90,11 @@ typedef struct snode_s
   int * seqin_count;            /* number of lineages coming in the population */
   double * logpr_contrib;       /* MSC density contribution from current species tree node */.
   double * old_logpr_contrib;   /* storage space for old logpr_contrib */
-
-  long * bitmask;
-
-  unsigned int node_index;      /* index of current node in stree_t nodes array */
   
-  unsigned long * bitmask;
-  unsigned int node_index;
-  unsigned int diploid;
-  long has_theta
+  unsigned long * bitmask;      /* bitvector representing bipartition for current subtree (when summarizing) */ 
+  unsigned int node_index;      /* index of current node in stree_t nodes array */
+  unsigned int diploid;         /* for tip nodes indicates whether we have diploid sequences (0 or 1) */
+  long has_theta;               /* indicates whether node has a theta parameter (0 or 1) */
 
   /* no-theta related variables */
   double * t2h;                       /* per-locus precomputed t2h */
