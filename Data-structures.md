@@ -16,7 +16,7 @@ The species tree is represented by two data structures: `stree_t` and `snode_t`.
 * `root_age`   (TODO: Rename this to root distance). Equivalent to `sptree.roottau` in bpp 3.4.
 * array of tip and inner node structures comprising the tree (`nodes`)
 * `root` pointer to the node structure corresponding to the root
-* Table of zeroes and ones, representing ancestry relation between populations. 
+* Table of zeroes and ones, representing ancestry relation between populations (`pptable`). 
 
 Assume `stree` is an instance of `stree_t`. `stree->nodes` is an array of `stree->tip_count + stree->inner_count` elements. The first `tip_count` elements are the tip nodes, and the next `inner_count` elements are inner nodes. The `root` points to the node that is the root. The contents of the `nodes` array remain **unchanged** throughout the run. Ofcourse, the relations between the nodes will change (more info in the next section describing `snode_t`) but the pointers in `nodes` remain intact (e.g. no swapping of pointers is ever done). As the node pointer locations are constant in `stree->nodes` throughout the run of the program, there is no guarantee about the order of nodes regarding to a current species tree topology (e.g. postorder or preorder); the only guarantee is the first `tip_count` nodes are tips.
 
@@ -37,6 +37,12 @@ typedef struct stree_s
   snode_t ** nodes;                    /* array of species tree nodes (immutable) */
   snode_t * root;                      /* pointer to the root node (updated) */
   int ** pptable;                      /* population table */
+
+  /* no-theta related variables */
+  double notheta_logpr;                /* precomputed MSC density over all loci */
+  double notheta_old_logpr             /* storage space for rollback */
+  double notheta_hfactor;              /* precomputed heredity term over all loci */
+  double notheta_sfactor;              /* sum of per-locus (sequences-1)*sqrt(2) */
 } stree_t;
 ```
 
@@ -88,6 +94,19 @@ typedef struct snode_s
   long * bitmask;
 
   unsigned int node_index;      /* index of current node in stree_t nodes array */
+  
+  unsigned long * bitmask;
+  unsigned int node_index;
+  unsigned int diploid;
+  long has_theta
+
+  /* no-theta related variables */
+  double * t2h;                       /* per-locus precomputed t2h */
+  double * old_t2h;                   /* storage space for rollback */
+  double t2h_sum;                     /* t2h sum over all loci */
+  long event_count_sum;               /* sum of coalescent events count over all loci */
+  double notheta_logpr_contrib;       /* MSC density contribution from current node */
+  double notheta_old_logpr_contrib;   /* storage space for rollback */
 } snode_t;
 ```
 
