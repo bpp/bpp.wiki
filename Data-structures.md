@@ -109,6 +109,31 @@ typedef struct snode_s
 
 ## Gene tree
 
+Similarly to `stree_t`, we have an encapsulating tree structure for gene trees called `gtree_t`. Assume `gtree` is an instance of `gtree_t`.
+
+```C
+typedef struct gtree_s
+{
+  unsigned int tip_count;     /* number of tip nodes */
+  unsigned int inner_count;   /* number of inner nodes */
+  unsigned int edge_count;    /* number of edges */
+
+  gnode_t ** nodes;           /* array of species tree nodes (immutable) */
+  gnode_t * root;             /* pointer to root node (updated) */
+
+  /* auxiliary space for traversals */
+  double logl;                /* log-L of current gene tree */
+  double logpr;               /* MSC density of current gene tree */
+  double old_logpr;           /* store MSC density before proposing new parameter values for gene tree */               
+  double old_logl;            /* store log-L before proposing new parameter values for gene tree */
+
+} gtree_t;
+```
+
+Again, contents of the nodes array remain **unchanged** throughout the run. The relations (parent<->child) among nodes will eventually change but the pointers in `nodes` array remain intact (e.g. no swapping of pointers is ever done). As the node pointer locations are constant in `gtree->nodes` throughout the run of the program, there is no connection between the order of nodes in `nodes` and the current gene tree topology (e.g. postorder or preorder); the only guarantee is that the first `tip_count` nodes are tips.
+
+Below you can find the description of the `gnode_t` structure reprenting nodes of the gene tree.
+
 ```C
 typedef struct gnode_s
 {
@@ -140,3 +165,6 @@ typedef struct gnode_s
 
 } gnode_t;
 ```
+
+Assume an instance `gnode` of `gnode_t`. Each such node has a property `gnode->pop` which is a pointer to the species tree node in which the coalescent event described by `gnode` occurs. `gnode->event` is a pointer to the `dlist_item_t`-wrapped `gnode` (i.e. current node, itself, wrapped), which is essentially an item in a doubly-linked list in the corresponding species tree node (e.g. `gnode->pop->event[k]` where `k` is the index of the gene-tree/locus `gnode` belongs to), and which (i.e. `gnode->pop->event`) is a list of all coalescent events occuring in `pop` for each gene-tree/locus. We need this double book-keeping (i.e. list of entries in species node and also back-pointing from gene tree node) in order to be able to quickly remove (in constant-time) a coalescent event (i.e. gene tree node) from the event list in case `gnode` is moved to a different population. In other words, if we decide to move `gnode` into a different population, we would have to go through the `gnode->pop->event[k]` list sequentially from start to end in order to find which element in the list is representing `gnode` and remove it. Instead, we directly have the pointer to that element in `gnode->event`, and so we remove it in constant-time.
+
