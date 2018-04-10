@@ -48,7 +48,7 @@ typedef struct stree_s
 
 ### Species tree node structure `snode_t`
 
-Assume `snode` is an instance of `snode_t`.
+Assume `snode` is an instance of `snode_t`. Some of the important attributes include:
 
 * Node label (`snode->label`)
 * pointer to left child node (`snode->left`)
@@ -62,6 +62,7 @@ Assume `snode` is an instance of `snode_t`.
 * Array storing per-locus number of gene node leaves in current subtree rooted at `node` (`node->gene_leaves`)
 * bitmask indicating node attributes (`node->mark`)
 
+All remaining attributes are listed below, in the description of `snode_t`.
 ```C
 typedef struct snode_s
 {
