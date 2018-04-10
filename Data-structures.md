@@ -4,6 +4,58 @@ Here we describe the various data structures used in BPP. These include the foll
 * [Gene tree](https://github.com/xflouris/bpp/wiki/Data-structures#gene-tree)
 
 ## Species tree
+
+The species tree is represented by two data structures: `stree_t` and `snode_t`. The first one is a structure encapsulating all components/properties of a rooted species tree, while the second one, represents the properties of a particular node.
+
+### Species tree structure `stree_t`
+
+* number of tip nodes (`tip_count`)
+* number of inner nodes (`inner_count`)
+* number of edges (`edge_count`)
+* number of loci (`locus_count`)
+* `root_age`   (TODO: Rename this to root distance). Equivalent to `sptree.roottau` in bpp 3.4.
+* array of tip and inner node structures comprising the tree (`nodes`)
+* `root` pointer to the node structure corresponding to the root
+* Table of zeroes and ones, representing ancestry relation between populations. 
+
+Assume `stree` is an instance of `stree_t`. `stree->nodes` is an array of `stree->tip_count + stree->inner_count` elements. The first `tip_count` elements are the tip nodes, and the next `inner_count` elements are inner nodes. The `root` points to the node that is the root. The contents of the `nodes` array remain **unchanged** throughout the run. Ofcourse, the relations between the nodes will change (more info in the next section describing `snode_t`) but the pointers in `nodes` remain intact (e.g. no swapping of pointers is ever done). As the node pointer locations are constant in `stree->nodes` throughout the run of the program, there is no guarantee about the order of nodes regarding to a current species tree topology (e.g. postorder or preorder); the only guarantee is the first `tip_count` nodes are tips.
+
+Regarding the ancestry relation table; if `pptable[i][j]==1` then node `stree->nodes[j]` is an ancestor of node `stree->nodes[i]`.
+
+Below is a description of the `stree_t` structure.
+
+```C
+typedef struct stree_s
+{
+  unsigned int tip_count;              /* number of tip (leaf) nodes */
+  unsigned int inner_count;            /* number of inner nodes */
+  unsigned int edge_count;             /* number of edges */
+
+  unsigned int locus_count;            /* number of loci */
+  double root_age;                     /* root age */
+
+  snode_t ** nodes;                    /* array of species tree nodes (immutable) */
+  snode_t * root;                      /* pointer to the root node (updated) */
+  int ** pptable;                      /* population table */
+} stree_t;
+```
+
+### Species tree node structure `snode_t`
+
+Assume `snode` is an instance of `snode_t`.
+
+* Node label (`snode->label`)
+* pointer to left child node (`snode->left`)
+* pointer to right child node (`snode->right`)
+* pointer to parent node (`snode->parent`)
+* population size times mutation rate (`theta`)
+* divergence time (age times evol rate) (`tau`)
+* `old_tau` is temporary space for storing `tau` during proposals before proposing new value.
+* `old_theta` is temporary space for storing `theta` during proposals before proposing new value.
+* number of leaves in subtree rooted at `node` (`node->leaves`)
+* Array storing per-locus number of gene node leaves in current subtree rooted at `node` (`node->gene_leaves`)
+* bitmask indicating node attributes (`node->mark`)
+
 ```C
 typedef struct snode_s
 {
@@ -37,22 +89,6 @@ typedef struct snode_s
 
   unsigned int node_index;      /* index of current node in stree_t nodes array */
 } snode_t;
-```
-
-```C
-typedef struct stree_s
-{
-  unsigned int tip_count;              /* number of tip (leaf) nodes */
-  unsigned int inner_count;            /* number of inner nodes */
-  unsigned int edge_count;             /* number of edges */
-
-  unsigned int locus_count;            /* number of loci */
-  double root_age;                     /* root age */
-
-  snode_t ** nodes;                    /* array of species tree nodes (immutable) */
-  snode_t * root;                      /* pointer to the root node (updated) */
-  int ** pptable;                      /* population table */
-} stree_t;
 ```
 
 ## Gene tree
