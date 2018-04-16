@@ -4,6 +4,7 @@ Here, you can get a brief description and documentation of the various structure
   * [Species tree](https://github.com/bpp/bpp/wiki/Data-structures#species-tree)
   * [Gene tree](https://github.com/bpp/bpp/wiki/Data-structures#gene-tree)
 * [Methods description](https://github.com/bpp/bpp/wiki/Methods-description)
+  * [00 - Estimation of species divergence times and population sizes under the MSC model given a fixed phylogeny](https://github.com/xflouris/bpp/wiki/Methods-description#00---estimation-of-species-divergence-times-and-population-sizes-under-the-MSC-model-given-a-fixed-phylogeny)
   * [01 - Inference of species tree when assignments specified by user](https://github.com/xflouris/bpp/wiki/Methods-description#01---inference-of-species-tree-when-assignments-specified-by-user)
 ### Example run with valgrind
 
