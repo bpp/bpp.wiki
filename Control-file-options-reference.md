@@ -26,6 +26,19 @@ Defines the initial number of MCMC iterations for which BPP will discard samples
 > burnin = 100000
 
 #### checkpoint
+
+```
+checkpoint = INTEGER | INTEGER INTEGER
+```
+Instructs BPP to create a checkpoint file after a specified amount of MCMC iterations. This option has two possible syntax forms: 1) `checkpoint = X` and 2) `checkpoint = X Y`. In the first case, one single checkpoint will be created after X MCMC iterations (including `burnin`). Similarly, the second case will create one checkpoint after X steps, and will also further create additional checkpoints every Y steps. The checkpoint files will be named `OUTFILE.Z.chk`, where OUTFILE is the label specified for the [outfile](https://github.com/bpp/bpp/wiki/Control-file-options-reference#outfile) option, and Z will start with 1, and increment with every checkpoint file created.
+
+###### Example
+> checkpoint = 1000000
+
+> checkpoint = 1000000 500000
+
+The first example will create exactly one checkpoint after MCMC iteration 1000000 named `OUTFILE.1.chk`. The second example will create the first checkpoint after 1000000 MCMC iterations and name it as `OUTFILE.1.chk`, and subsequently create a checkpoint every 500000 iterations, i.e. 1500000, 2000000 etc, named `OUTFILE.2.chk`, `OUTFILE.3.chk` and so on.
+
 #### cleandata
 #### diploid
 #### finetune
