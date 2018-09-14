@@ -15,6 +15,16 @@ Defines the [SIMD](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) inst
 
 #### bayesfactorbeta
 #### burnin
+
+```
+burnin = INTEGER
+```
+
+Defines the initial number of MCMC iterations for which BPP will discard samples. If you choose to let BPP adjust the [step lengths](https://github.com/bpp/bpp/wiki/Control-file-options-reference#finetune), burnin must be set to over 200.
+
+###### Example
+> burnin = 100000
+
 #### checkpoint
 #### cleandata
 #### diploid
