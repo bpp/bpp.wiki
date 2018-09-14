@@ -40,7 +40,39 @@ Instructs BPP to create a checkpoint file after a specified amount of MCMC itera
 The first example will create exactly one checkpoint after MCMC iteration 1000000 named `OUTFILE.1.chk`. The second example will create the first checkpoint after 1000000 MCMC iterations and name it as `OUTFILE.1.chk`, and subsequently create a checkpoint every 500000 iterations, i.e. 1500000, 2000000 etc, named `OUTFILE.2.chk`, `OUTFILE.3.chk` and so on.
 
 #### cleandata
+
+```
+cleandata = 0 | 1
+```
+
+When reading the sequence alignment data, BPP will delete/ignore all sites containing at least one ambiguity (e.g. character states R,Y,S,W,K,M,B,D,H,V,N,-,?,X) if cleandata = 1.
+
+###### Example
+> cleandata = 0
+
+> cleandata = 1
+
 #### diploid
+
+```
+diploid = 0|1  0|1  ...  0|1
+```
+This specifies a switch for each species defined in [species&tree](https://github.com/bpp/bpp/wiki/Control-file-options-reference#speciestree-1), with 1 meaning diploid sequences and 0 phased haploid sequences. 
+
+If the indicator is 1 for a species, **all** sequences from that species are assumed to be diploid unphased. The program does not allow some sequences from a species to be phased sequences while other sequences from the same species to be unphased. In an unphased sequence, a heterozygote site is represented using the ambiguity characters R,Y,S,W,K,M. Characters N,X,- and ? are allowed, but other ambiguities (H, B, V, D) are not allowed. In a phased sequence, ambiguities R,Y,S,W,K,M,B,D,H,V,N,-,?,X are all treated as ambiguities in the usual way.
+If `diploid` option is not specified, it is assumed that all sequences for all species are phased haploid sequences.
+
+###### Example
+```
+ species&tree = 4 H C G O
+                  1 1 1 1
+                  (((H,C),G),O);
+```
+
+> diploid = 1 0 1 0
+
+The example assumes that the sequences in species H and G are diploid sequences, and species C and O consist of phased haploid sequences.
+
 #### finetune
 #### gammaprior
 #### heredity
