@@ -95,6 +95,20 @@ Specifies the number of loci (alignments) to use. If you have 200 loci in the da
 #### print
 #### sampfreq
 #### scaling
+
+```
+scaling = 0 | 1
+```
+
+Enables (`scaling = 1`) or disables (`scaling = 0`) scaling of partial likelihoods for preventing numerical underflow, which in turn results in negative infinity (`-inf`) as the log-likelihood.
+
+ 
+###### Example
+> scaling = 1
+
+> scaling = 0
+
+
 #### seed
 
 ```
