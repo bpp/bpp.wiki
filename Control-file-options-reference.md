@@ -80,6 +80,16 @@ The example assumes that the sequences in species H and G are diploid sequences,
 #### locusrate
 #### mcmcfile
 #### nloci
+
+```
+nloci = INTEGER
+```
+
+Specifies the number of loci (alignments) to use. If you have 200 loci in the data file and choose `nloci = 2`, BPP will read the first two loci only.
+
+###### Example
+> nloci = 5
+
 #### nsample
 #### outfile
 #### print
