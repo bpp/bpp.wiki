@@ -86,6 +86,22 @@ The example assumes that the sequences in species H and G are diploid sequences,
 #### sampfreq
 #### scaling
 #### seed
+
+```
+seed = INTEGER
+```
+
+Defines the seed for the pseudo-random number generator. If you use a positive integer, the program will produce
+identical results in different runs. This is useful for debugging. If you use −1, the program
+will use the curent time at execution as the seed, and different runs will produce different results. It
+is recommended that you run the same analysis at least twice using different seeds to confirm
+that the results are stable across runs.
+
+###### Example
+> seed = -1
+
+> seed = 666
+
 #### seqfile
 #### sequenceerror
 #### speciesdelimitation
