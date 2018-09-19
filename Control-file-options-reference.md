@@ -91,6 +91,16 @@ Specifies the number of loci (alignments) to use. If you have 200 loci in the da
 > nloci = 5
 
 #### nsample
+
+```
+nsample = INTEGER
+```
+
+Specifies the number of samples to log after the burnin phase. Please note, that the total number of samples is `burnin + sampfreq*nsample`. A sample will be logged every `sampfreq` steps after the burnin.
+
+###### Example
+> nsample = 1000000
+
 #### outfile
 #### print
 #### sampfreq
