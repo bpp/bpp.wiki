@@ -76,6 +76,20 @@ The example assumes that the sequences in species H and G are diploid sequences,
 #### finetune
 #### gammaprior
 #### heredity
+
+```
+heredity = 0 | 1 FLOAT FLOAT | 2 STRING
+```
+**heredity = 0** is the **default** and means that _&theta;_ is the same for all loci. **heredity = 1** or **2** specifies two models taht allow _&theta;_ to vary among loci, which may be useful for combined analysis of data from autosomal, mitochondrial, X and Y loci. With such mixed data, the effective population sizes are different among loci, so that a heredity multiplier [inheritance scalars, see (Hey and Nielsen, 2004)] should be applied. Other factors such as natural selection may also cause _&theta;_ to deviate from the nautral expectation. BPP implements two options for this. The first option (**heredity = 1 _&alpha;_ _&beta;_**) is to estimate the multipliers from the data, using a Gamma prior with parameters _&alpha;_ and _&beta;_. In the examples below, a gamma prior Gamma(4,4), with mean 4/4=1, is specified for the multiplier for each locus. The MCMC should then generate a posterior for the multiplier for each locus. The second option (**heredity = 2 _filename_**) is for the user to specify the multipliers in a file, and the multipliers will then be used as fixed constants in the MCMC run. The file simply contains as many numerical values as the number of loci, separated by spaces or line breaks.
+
+**Note.** The effect of the locus-specific mutation rates and the locus-specific heredity multipliers are different. A locus rate is used to multiply all _&theta;_ s and _&tau;_ s for the locus, while a heredity multiplier is used to multiply all _&theta;_ parameters for the locus but not the _&tau;_ s. Nevertheless, those parameters are quite likely to be strongly correlated, especially when the species tree is small.
+###### Example
+> heredity = 0
+
+> heredity = 1 4 4
+
+> heredity = 2 heredity.txt
+
 #### imapfile
 #### locusrate
 #### mcmcfile
