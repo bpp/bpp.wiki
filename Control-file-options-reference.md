@@ -186,4 +186,17 @@ that the results are stable across runs.
 #### species&tree
 #### tauprior
 #### thetaprior
+
+###### Example
+```
+thetaprior = FLOAT FLOAT OPTIONAL-E
+```
+
+Option **thetaprior = _&alpha;_ _&beta;_ specifies the inverse-gamma prior IG(&alpha;,&beta;) for the _&theta;_ parameters, with the mean to be _&beta;_ / (_&alpha;_ - 1). In the examples below, the mean is 0.002/(3-1) = 0.001 (one difference per kb). Note that **all** _&theta;_ parameters in the MSC model (for both modern species and extinct ancestral species) are assigned the inverse-gamma prior with **the same** parameters. The inverse-gamma is a conjugate prior for _&theta;_ [(Hey and Nielsen, 2007)](https://doi.org/10.1073/pnas.0611164104), which means that both the prior and the posterior of _&theta;_ will be inverse-gamma. Use of the conjugate priors allows the _&theta;_ parameters to be integrated out analytically, and thus the dimension of the parameter space is reduced. This typically leads to improved mixing of the MCMC. However, with this option, the posterior of the _&theta;_ parameters will not be produced. **To estimate the _&theta;_ parameters, add the letter `e` (or `E`) at the end of the line as follows:
+```
+thetaprior = 3 0.002 E
+```
+> thetaprior = 3 0.002 E
+
+> thetaprior = 3 0.002 
 #### usedata
