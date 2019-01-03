@@ -74,6 +74,14 @@ If `diploid` option is not specified, it is assumed that all sequences for all s
 The example assumes that the sequences in species H and G are diploid sequences, and species C and O consist of phased haploid sequences.
 
 #### finetune
+
+```
+finetune = 0 : FLOAT-LIST | 1 : FLOAT-LIST
+FLOAT-LIST = FLOAT | FLOAT-LIST
+```
+
+This is about the step lengths used in the proposals in the MCMC algorithm. The first  value before the colon, is a switch, with 0 meaning no automatic adjustments by the program and 1 meaning automatic adjustments by the program. Following the colon are the step lengths for the proposals used in the program. If you choose to let the program adjust the step lengths, [burnin](https://github.com/bpp/bpp/wiki/Control-file-options-reference#burnin) has to be greater than 200, the step lengths specified here will be the initial step lengths, and the program will try to adjust them using hte information collected during the burnin step. See also the notes about [manually adjusting finetune step lengths](https://github.com/bpp/bpp/wiki/Adjusting-step-lengths-for-MCMC-moves-(finetune)).
+
 #### gammaprior
 #### heredity
 
