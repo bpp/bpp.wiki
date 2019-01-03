@@ -92,6 +92,21 @@ heredity = 0 | 1 FLOAT FLOAT | 2 STRING
 
 #### imapfile
 #### locusrate
+
+```
+locusrate = 0 | 1 FLOAT | 2 STRING
+```
+**locusrate = 0** is the **default** and means that all loci have the same mutation rate. **locusrate = 1** or **2** specifies two models for variable mutation rates among loci [(Burgess and Yang, 2008)](https://doi.org/10.1093/molbev/msn148). **locusrate = 1 _&alpha;_** specifies the random-rates model of Burgess & Yang (Burgess and Yang, 2008: equation 4). The averate rate for all loci is fixed at 1, while the rates among loci are assumed to be generated from the Dirichlet distribution _D(&alpha;)_. Parameter &alpha; is inversely related to rate variation, with a large _&alpha;_ meaning similar rates among loci. If all loci are noncoding, the rates are probably similar, so _&alpha;_ = 10 or 20 may be reasonable, while _&alpha;_ = 2 or 1 may be too small. The MCMC generates the posterior for rates at loci.
+**locusrate = 2 _filename_** specifies the fixed-rates model of Burgess & Yang. This is the strategy used in [(Yang, 2002)](http://www.genetics.org/content/162/4/1811) with the relative rates estimated by the distance to an outgroup species. The relative locus rates are listed in the file: there should be as many numbers in the file, separated by spaces or line returns, as the number of loci ([nloci](https://github.com/bpp/bpp/wiki/Control-file-options-reference/_edit#nloci)). The program re-scales those rates so that the averate among all loci is 1 and then use those relative rates as fixed constants.
+
+**Note.** The model of variable rates among loci implemented here has some differences from a similar model implemented in the IMa program [(Hey and Nielsen, 2004)](https://doi.org/10.1534/genetics.103.024182). The biggest difference appears to be the parameterization. BPP defines mutation rate on a per-nucleotide basis, so the prior specifies that the expectation of the mutation rate per site is constant among loci. IMa defines mutation rate on a per-locus basis, so its prior specifies that the expectation of the mutation rate per locus is the same among loci. If locus one has 100 sites and locus two has 1000 sites, then IM assumes that the per-site rate for locus one is 10 times for locus two, while BPP assumes the same per-site rate. Also IMa constrains the geometric mean of rates across loci to be one, while BPP constrains their arithmetic mean to be one. The IM assumptions do not appear to me to be realistic.
+###### Example
+> locusrate = 0
+
+> locusrate = 1 2.0
+
+> locusrate = 2 locusrate.txt
+
 #### mcmcfile
 #### nloci
 
