@@ -4,3 +4,4 @@ Welcome to the `bpp` wiki! You will find here more documentation material regard
 ## [User's guide to BPP](https://github.com/xflouris/bpp/wiki/User's-guide-to-BPP)
 * [Control file options reference](https://github.com/bpp/bpp/wiki/Control-file-options-reference)
 * [Adjusting step lengths for MCMC moves (finetune)](https://github.com/bpp/bpp/wiki/Adjusting-step-lengths-for-MCMC-moves-(finetune))
+* [Specification of hybridization events with the MSci model](https://github.com/bpp/bpp/wiki/Specification-of-hybridization-events-with-the-MSci-model)
