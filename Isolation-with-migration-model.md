@@ -4,7 +4,7 @@ Below are the data structures and new variables introduced for the isolation wit
 
 ### Structures for representing migration events on gene trees
 
-The following data structure is used to represent the migration events on one gene tree branch.
+`miginfo_t` holds the migration events on a single gene tree branch.
 
 ```C
 typedef struct miginfo_s
@@ -19,10 +19,9 @@ typedef struct miginfo_s
 } miginfo_t;
 ```
 
-The variable `count` represents the number of migrations occuring on a single gene tree lineage.
+`count` represents the number of migrations occuring on the given gene tree branch/lineage.
 
-All functions for working with the `miginfo_t` structure such as adding and deleting records are available inside `miginfo.c`. To minimize the number of allocs/deallocs we use a default of `alloc_initial = 128` and `alloc_extend = 128` (in `miginfo.c`)
-
+All functions working with the `miginfo_t` structure, such as adding and deleting records, are located in `miginfo.c`. To minimize the number of allocs/deallocs we use a default initial size of `alloc_initial = 128`, which is extended by `alloc_extend = 128` (in `miginfo.c`) when necessary.
 
 ### Global variables
 
