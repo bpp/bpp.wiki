@@ -2,6 +2,28 @@ Below are the data structures and new variables introduced for the isolation wit
 * FIT (forward-in-time)
 * BIT (backwards-in-time)
 
+### Structures for representing migration events on gene trees
+
+The following data structure is used to represent the migration events on one gene tree branch.
+
+```C
+typedef struct miginfo_s
+{
+  long alloc_size;               /* allocated size of time/old_time/source/target arrays */
+
+  long count;                    /* number of elements in time/old_time/source/target */
+  double * time;                 /* array of migration times */
+  double * old_time;             /* space for storing old time during proposals */
+  snode_t ** source;             /* source population (BIT) */
+  snode_t ** target;             /* target population (BIT) */
+} miginfo_t;
+```
+
+The variable `count` represents the number of migrations occuring on a single gene tree lineage.
+
+All functions for working with the `miginfo_t` structure such as adding and deleting records are available inside `miginfo.c`. To minimize the number of allocs/deallocs we use a default of `alloc_initial = 128` and `alloc_extend = 128` (in `miginfo.c`)
+
+
 ### Global variables
 
 | Variable               | Type        | Description                                                                      |
