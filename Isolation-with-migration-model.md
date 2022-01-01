@@ -56,7 +56,8 @@ In this case, `type` is always `EVENT_TAU`, and `time` holds the **end time** of
 | `opt_mig_target`       | `char **`   | Array of size `opt_migration` containing the target populations for the user defined migration bands in the control file (FIT) |
 
 ### Additional variables on species tree nodes
-| Variable               | Type          | Description                                                                                 |
-| ---------------------- | ------------- | ------------------------------------------------------------------------------------------- |
-| `migevent_count`       | `long *`      | Per locus number of migration events involved with population (both as source and target)   |
-| `migbuffer`            | `migbuffer_t` | Stores the total migration rate for each time segment of the population (see point 2 above) |
+| Variable               | Type            | Description                                                                                 |
+| ---------------------- | --------------- | ------------------------------------------------------------------------------------------- |
+| `migevent_count`       | `long *`        | Per locus number of migration events involved with population (both as source and target)   |
+| `migbuffer`            | `migbuffer_t *` | Stores the **total rate of migration** for each time segment of the population (see point 2 above) |
+| `mb_count`             | `long`          | Number of time segments in population, i.e. number of entris in `migbuffer`                 |
