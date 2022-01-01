@@ -55,7 +55,18 @@ In this case, `type` is always `EVENT_TAU`, and `time` holds the **end time** of
 | `opt_mig_source`       | `char **`   | Array of size `opt_migration` containing the source populations for the user defined migration bands in the control file (FIT) |
 | `opt_mig_target`       | `char **`   | Array of size `opt_migration` containing the target populations for the user defined migration bands in the control file (FIT) |
 
-### Additional variables on species tree nodes
+### Additional variables on gene tree and nodes
+#### Gene tree (`gtree_t`)
+| Variable       | Type        | Description                                                                           |
+| -------------- | ----------- | ------------------------------------------------------------------------------------- |
+| `migcount`     | `long **`   | Element [*i*,*j*] holds the number of migration events from pop *i* to pop *j* (FIT)  |
+
+
+#### Gene tree nodes (`gnode_t`)
+Each gene tree node has the additional `miginfo_t * mi` structure that stores the migration events on the corresponding branch.
+
+
+### Additional variables on species tree and nodes
 #### Species tree (`stree_t`)
 We have the additional variable `miginfo_t ** mi_tbuffer` which consists of `opt_threads` initialized `miginfo_t *` elements (one for each thread).
 It represents temporary space per thread which is used when pruning a gene tree lineage during the gene tree simulation (SPR replacement) routine.
@@ -67,5 +78,3 @@ Before pruning a gene lineage, we **swap** its `miginfo_t` pointer with the corr
 | `migevent_count`       | `long *`        | Per locus number of migration events involved with population (both as source and target)   |
 | `migbuffer`            | `migbuffer_t *` | Stores the **total rate of migration** for each time segment of the population (see point 2 above) |
 | `mb_count`             | `long`          | Number of time segments in population, i.e. number of entris in `migbuffer`                 |
-
-### Additional variables on gene tree nodes
