@@ -57,10 +57,10 @@ In this case, `type` is always `EVENT_TAU`, and `time` holds the **end time** of
 
 ### Additional variables on gene tree and nodes
 #### Gene tree (`gtree_t`)
-| Variable       | Type        | Description                                                                           |
-| -------------- | ----------- | ------------------------------------------------------------------------------------- |
-| `migcount`     | `long **`   | Element [*i*,*j*] holds the number of migration events from pop *i* to pop *j* (FIT)  |
-
+| Variable       | Type         | Description                                                                           |
+| -------------- | ------------ | ------------------------------------------------------------------------------------- |
+| `migcount`     | `long **`    | Element [*i*,*j*] holds the number of migration events from pop *i* to pop *j* (FIT)  |
+| `migpops`      | `snode_t **` | Temporary array of size tip_nodes+inner_nodes used when finding source populations    |
 
 #### Gene tree nodes (`gnode_t`)
 Each gene tree node has the additional `miginfo_t * mi` structure that stores the migration events on the corresponding branch.
@@ -68,9 +68,9 @@ Each gene tree node has the additional `miginfo_t * mi` structure that stores th
 
 ### Additional variables on species tree and nodes
 #### Species tree (`stree_t`)
-We have the additional variable `miginfo_t ** mi_tbuffer` which consists of `opt_threads` initialized `miginfo_t *` elements (one for each thread).
-It represents temporary space per thread which is used when pruning a gene tree lineage during the gene tree simulation (SPR replacement) routine.
-Before pruning a gene lineage, we **swap** its `miginfo_t` pointer with the corresponding thread's `mi_tbuffer` element. We use the new `migingo_t *` element when simulating the new migration events. If the move is rejected, we swap again the `miginfo_t *` pointers from the `mi_tbuffer`.
+We have the additional variable `miginfo_t ** mi_tbuffer` of size `opt_threads` elements. Each element is an initialized `miginfo_t *` structure (one per thread).
+It represents temporary space for each thread and is used when pruning a gene tree lineage during the gene tree simulation (SPR replacement) routine.
+Before pruning a gene lineage, we **swap** its `miginfo_t` pointer with the corresponding thread's `mi_tbuffer` element. We use the new (swapped) `migingo_t *` element for simulating the new migration events. If the move is rejected, we swap again the `miginfo_t *` pointers from the `mi_tbuffer`.
 
 #### Species tree nodes (`snode_t`)
 | Variable               | Type            | Description                                                                                 |
