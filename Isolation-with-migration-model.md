@@ -54,3 +54,9 @@ In this case, `type` is always `EVENT_TAU`, and `time` holds the **end time** of
 | `opt_mig_bitmatrix`    | `long **`   | Matrix of bits (0s and 1s) where element [*i*,*j*] indicates whether there is migration from pop *i* to pop *j* |
 | `opt_mig_source`       | `char **`   | Array of size `opt_migration` containing the source populations for the user defined migration bands in the control file (FIT) |
 | `opt_mig_target`       | `char **`   | Array of size `opt_migration` containing the target populations for the user defined migration bands in the control file (FIT) |
+
+### Additional variables on species tree nodes
+| Variable               | Type          | Description                                                                                 |
+| ---------------------- | ------------- | ------------------------------------------------------------------------------------------- |
+| `migevent_count`       | `long *`      | Per locus number of migration events involved with population (both as source and target)   |
+| `migbuffer`            | `migbuffer_t` | Stores the total migration rate for each time segment of the population (see point 2 above) |
