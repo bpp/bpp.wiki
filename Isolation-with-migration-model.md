@@ -1,4 +1,4 @@
-Below are the data structures and variables introduced for the **Isolation-with-Migration** model. The following acronyms are used:
+Below are data structures and variables introduced for the **Isolation-with-Migration** model. The following acronyms are used:
 * **FIT** (forward-in-time)
 * **BIT** (backwards-in-time)
 
@@ -9,9 +9,9 @@ Below are the data structures and variables introduced for the **Isolation-with-
 ```C
 typedef struct miginfo_s
 {
-  long alloc_size;               /* allocated size of time/old_time/source/target arrays */
+  long alloc_size;               /* allocated size of time,old_time,source,target arrays */
 
-  long count;                    /* number of elements in time/old_time/source/target */
+  long count;                    /* number of elements in time,old_time,source,target */
   double * time;                 /* array of migration times */
   double * old_time;             /* space for storing old time during proposals */
   snode_t ** source;             /* source population (BIT) */
@@ -19,9 +19,9 @@ typedef struct miginfo_s
 } miginfo_t;
 ```
 
-`count` represents the number of migrations occuring on the given gene tree branch/lineage.
+`count` is the number of migration events on the given gene tree branch/lineage.
 
-All functions working with the `miginfo_t` structure, such as adding and deleting records, are located in `miginfo.c`. To minimize the number of allocs/deallocs we use a default initial size of `alloc_initial = 128` records, which is extended by `alloc_extend = 128` (in `miginfo.c`) when necessary.
+All functions operating on the `miginfo_t` structure such as adding and deleting records are located in `miginfo.c`. To minimize the number of allocs/deallocs, we use a default initial size of `alloc_initial = 128` records, which is extended by `alloc_extend = 128` (in `miginfo.c`) when necessary.
 
 The `migbuffer_t` structure stores information about a population's time segments.
 
@@ -36,10 +36,12 @@ typedef struct migbuffer_s
 
 `migbuffer_t` is used in two scenarios:
 
-1. For calculating the gene tree density given the species tree in function `gtree_update_logprob_contrib_mig(...)`. In this case the `time` hold the time of a migration event, and `type` holds one of four values: `EVENT_COAL`, `EVENT_TAU`, `EVENT_MIG_SOURCE` and `EVENT_MIG_TARGET`. Variable `mrsum` is not used in this case. The first record/entry for population `snode` is: `time = snode->tau` and `type = EVENT_TAU`.
+1. For calculating the gene tree density given the species tree in function `gtree_update_logprob_contrib_mig(...)`. In this case `time` holds the time of an event, and `type` holds the type of the event which is specified using four values: `EVENT_COAL` (coalescent event), `EVENT_TAU` (species divergence time), `EVENT_MIG_SOURCE` (migration event in source population, BIT) and `EVENT_MIG_TARGET` (migration event in target population, BIT). Variable `mrsum` is not used in this case. The first record/entry for population `snode` is: `time = snode->tau` and `type = EVENT_TAU`.
 
 2. It is also used for storing the **total rate of migration** (BIT) of each time segments of a population (species tree node).
 In this case, `type` is always `EVENT_TAU`, and `time` holds the **end time** of the time segment. Thus `snode->tau` does not appear in `migbuffer_t` for `snode`. `mrsum` holds the sum of migration rates from all populations leading to the given time segment.
+
+**Important:** When calculating the gene tree density (Point 1), `EVENT_MIG_SOURCE` and `EVENT_MIG_TARGET` are assumed **backwards-in-time**. That is, the number of lineages increases by 1 when `EVENT_MIG_TARGET` occurs, and decreased by 1 in the case of `EVENT_MIG_SOURCE`.
 
 ### Global variables
 
