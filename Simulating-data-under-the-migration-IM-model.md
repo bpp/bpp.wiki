@@ -41,3 +41,7 @@ To run G-PhoCS, using the following.  You may want to edit the control file.
 ```bash
 	G-PhoCS gphocs-im-3s-saturated.ctl
 ```
+
+### Example files
+
+[MCcoal.im-3s-saturated.ctl](https://raw.githubusercontent.com/xflouris/assets/master/bpp/im-bpp-gphocs/MCcoal.im-3s-saturated.ctl)
