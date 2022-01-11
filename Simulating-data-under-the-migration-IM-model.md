@@ -45,3 +45,9 @@ To run G-PhoCS, using the following.  You may want to edit the control file.
 ### Example files
 
 [MCcoal.im-3s-saturated.ctl](https://raw.githubusercontent.com/xflouris/assets/master/bpp/im-bpp-gphocs/MCcoal.im-3s-saturated.ctl)
+
+[bpp.im-3s-saturated.ctl](https://raw.githubusercontent.com/xflouris/assets/master/bpp/im-bpp-gphocs/bpp.im-3s-saturated.ctl)
+
+[convert-gphocs.sh](https://raw.githubusercontent.com/xflouris/assets/master/bpp/im-bpp-gphocs/convert-gphocs.sh)
+
+[gphocs-im-3s-saturated.ctl](https://raw.githubusercontent.com/xflouris/assets/master/bpp/im-bpp-gphocs/gphocs-im-3s-saturated.ctl)
