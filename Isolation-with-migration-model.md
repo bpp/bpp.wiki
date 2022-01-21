@@ -80,3 +80,18 @@ Before pruning a gene lineage, we **swap** its `miginfo_t` pointer with the corr
 | `migevent_count`       | `long *`        | Per locus number of migration events involved with population (both as source and target)   |
 | `migbuffer`            | `migbuffer_t *` | Stores the **total rate of migration** for each time segment of the population (see point 2 above) |
 | `mb_count`             | `long`          | Number of time segments in population, i.e. number of entris in `migbuffer`                 |
+
+### Integrating out theta parameters
+
+We derived the equations for calculating the gene tree density when thetas are integrated out. However, the simulation move that
+changes the gene tree structure and the number of migration events using coalescent simulation requires the theta values.
+
+The necessary data structures in case we want to integrated thetas out in the future are:
+| Variable                 | Type            | Description                                                                                 |
+| ------------------------ | --------------- | ------------------------------------------------------------------------------------------- |
+| `notheta_mcpopsum`       | `long`          | Holds the number of migrations from any population to the current population across all loci. One variable per `snode_t`.  |
+| `notheta_mcsum`          | `long **`       | Matrix holding the number of migrations from population *s* to *j* across all loci. Allocated in `stree_t`. |
+| `notheta_mcsum_per_locus`| `long *`        | Total number of migrations at a locus. Allocated as an array on `stree_t`.                 |
+
+We update those structures at the points in code where matrix `migcount` (number of migrations between any two populations at a locus) is updated.
+We also need to update the `stree->hfactor` and `stree->sfactor` variables as an extra term (4/h<sub>i</sub>) raised on the power `stree->notheta_mcsum_per_locus[i]` is included for each locus.
