@@ -74,6 +74,8 @@ We have the additional variable `miginfo_t ** mi_tbuffer` of size `opt_threads` 
 It represents temporary space for each thread and is used when pruning a gene tree lineage during the gene tree simulation (SPR replacement) routine.
 Before pruning a gene lineage, we **swap** its `miginfo_t` pointer with the corresponding thread's `mi_tbuffer` element. We use the new (swapped) `migingo_t *` element for simulating the new migration events. If the move is rejected, we swap again the `miginfo_t *` pointers from the `mi_tbuffer`.
 
+We also have the matrix `long ** migcount_sum` that keeps track of the number of migrations across loci for each pair of populations.
+
 #### Species tree nodes (`snode_t`)
 | Variable               | Type            | Description                                                                                 |
 | ---------------------- | --------------- | ------------------------------------------------------------------------------------------- |
