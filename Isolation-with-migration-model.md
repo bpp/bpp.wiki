@@ -4,18 +4,26 @@ Below are data structures and variables introduced for the **Isolation-with-Migr
 
 ### Structures for representing migration events on gene trees
 
-`miginfo_t` holds the migration events occuring on a single gene tree branch.
+`migevent_t` holds the information of a single migration event, and `miginfo_t` is a wrapper structure within the gene tree node that holds the migration events occuring on a single gene tree branch.
 
 ```C
+typedef struct migevent_s
+{
+  double time;             /* migration time */
+  double old_time;         /* space for storing old time during proposals */
+  snode_t * source;        /* source population (BIT) */
+  snode_t * target;        /* target population (BIT) */
+
+  dlist_item_t * di_src;   /* pointer to the dlist_item_t within the source population's doubly-linked list */
+  dlist_item_t * di_tgt;   /* pointer to the dlist_item_t within the target population's doubly-linked list */
+} migevent_t;
+
 typedef struct miginfo_s
 {
-  long alloc_size;               /* allocated size of time,old_time,source,target arrays */
+  long alloc_size;         /* allocated size of time,old_time,source,target arrays */
+  long count;              /* number of elements in time,old_time,source,target */
 
-  long count;                    /* number of elements in time,old_time,source,target */
-  double * time;                 /* array of migration times */
-  double * old_time;             /* space for storing old time during proposals */
-  snode_t ** source;             /* source population (BIT) */
-  snode_t ** target;             /* target population (BIT) */
+  migevent_t * me;
 } miginfo_t;
 ```
 
