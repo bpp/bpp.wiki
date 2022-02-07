@@ -90,6 +90,8 @@ We also have the matrix `long ** migcount_sum` that keeps track of the number of
 | `migevent_count`       | `long *`        | Per locus number of migration events involved with population (both as source and target)   |
 | `migbuffer`            | `migbuffer_t *` | Stores the **total rate of migration** for each time segment of the population (see point 2 above) |
 | `mb_count`             | `long`          | Number of time segments in population, i.e. number of entris in `migbuffer`                 |
+| `di_src`               | `dlist_t **`    | Per locus doubly-linked list where each `dlist_item_t`'s `data` element contains a pointer to a migration event with `snode_t` as the source population |
+| `di_tgt`               | `dlist_t **`    | Per locus doubly-linked list where each `dlist_item_t`'s `data` element contains a pointer to a migration event (`migevent_t *`) with `snode_t` as the source population |
 
 ### Integrating out theta parameters
 
