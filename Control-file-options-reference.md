@@ -14,6 +14,16 @@ Defines the [SIMD](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) inst
 > arch = AVX
 
 #### bayesfactorbeta
+
+```
+bayesfactorbeta = FLOAT
+```
+
+Specifies the beta value when running BPP to sample from different power posterior distributions.
+
+###### Example
+> bayesfactorbeta = 0.122298
+
 #### burnin
 
 ```
