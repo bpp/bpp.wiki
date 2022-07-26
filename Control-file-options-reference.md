@@ -40,14 +40,21 @@ Defines the number of initial MCMC samples to be discarded by the programme. To 
 ```
 checkpoint = INTEGER | INTEGER INTEGER
 ```
-Instructs BPP to create a checkpoint file after a specified amount of MCMC iterations. This option has two possible syntax forms: 1) `checkpoint = X` and 2) `checkpoint = X Y`. In the first case, one single checkpoint will be created after X MCMC iterations (including `burnin`). Similarly, the second case will create one checkpoint after X steps, and will also further create additional checkpoints every Y steps. The checkpoint files will be named `OUTFILE.Z.chk`, where OUTFILE is the label specified for the [outfile](https://github.com/bpp/bpp/wiki/Control-file-options-reference#outfile) option, and Z will start with 1, and increment with every checkpoint file created.
+Instructs BPP to create a checkpoint file after a specified amount of MCMC iterations. The MCMC loop in BPP consists of N=[burnin](https://github.com/bpp/bpp/wiki/Control-file-options-reference#burnin) + [sampfreq](https://github.com/bpp/bpp/wiki/Control-file-options-reference#sampfreq)*[nsample](https://github.com/bpp/bpp/wiki/Control-file-options-reference#nsample) iterations, numbered as 1,2,...,N. There are two formats, where X,Y are whole numbers:
+1. `checkpoint = X`
+2. `checkpoint = X Y`
+
+In the first format, a single checkpoint is created after X MCMC iterations (including [burnin](https://github.com/bpp/bpp/wiki/Control-file-options-reference#burnin)). In the second format, a checkpoint is created after X steps, and then additional checkpoints every Y steps. For example, if X=10000 and Y=10000, the first checkpoint is created at MCMC iteration 10000, and further checkpoints at iterations 20000, 30000, etc.
+
+The checkpoint files will are named `OUTFILE.Z.chk`, where OUTFILE is the label specified for the [outfile](https://github.com/bpp/bpp/wiki/Control-file-options-reference#outfile) option, and Z is the number of the checkpoint file, starting from  and incrementing with every new checkpoint file.
+
+To resume from a checkpoint file, use the `--resume` switch, i.e. `bpp --resume checkpoint-file.chk`.
 
 ###### Example
-> checkpoint = 1000000
-
+> checkpoint = 1000000 <br />
 > checkpoint = 1000000 500000
 
-The first example will create exactly one checkpoint after MCMC iteration 1000000 named `OUTFILE.1.chk`. The second example will create the first checkpoint after 1000000 MCMC iterations and name it as `OUTFILE.1.chk`, and subsequently create a checkpoint every 500000 iterations, i.e. 1500000, 2000000 etc, named `OUTFILE.2.chk`, `OUTFILE.3.chk` and so on.
+The first example creates a single checkpoint file `OUTFILE.1.chk` after MCMC iteration 1000000. The second example creates the first checkpoint file called `OUTFILE.1.chk` after 1000000 MCMC iterations, and new checkpoint files every 500000 iterations, i.e. 1500000, 2000000 etc, named `OUTFILE.2.chk`, `OUTFILE.3.chk` etc.
 
 #### cleandata
 
