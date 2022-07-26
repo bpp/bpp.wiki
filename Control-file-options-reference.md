@@ -20,7 +20,7 @@ Defines the [SIMD](https://en.wikipedia.org/wiki/Streaming_SIMD_Extensions) inst
 burnin = INTEGER
 ```
 
-Defines the initial number of MCMC iterations for which BPP will discard samples. If you choose to let BPP adjust the [step lengths](https://github.com/bpp/bpp/wiki/Control-file-options-reference#finetune), burnin must be set to over 200.
+Defines the number of initial MCMC samples to be discarded by the programme. To allow BPP auto-adjust [step lengths](https://github.com/bpp/bpp/wiki/Control-file-options-reference#finetune), *burnin* must be set to at least 200.
 
 ###### Example
 > burnin = 100000
