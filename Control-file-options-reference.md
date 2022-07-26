@@ -52,27 +52,6 @@ When reading the sequence alignment data, BPP will delete/ignore all sites conta
 
 > cleandata = 1
 
-#### phase
-
-```
-phase = 0|1  0|1  ...  0|1
-```
-This specifies a switch for each species defined in [species&tree](https://github.com/bpp/bpp/wiki/Control-file-options-reference#speciestree-1), with 1 meaning diploid sequences and 0 phased haploid sequences. 
-
-If the indicator is 1 for a species, **all** sequences from that species are assumed to be diploid unphased. The program does not allow some sequences from a species to be phased sequences while other sequences from the same species to be unphased. In an unphased sequence, a heterozygote site is represented using the ambiguity characters R,Y,S,W,K,M. Characters N,X,- and ? are allowed, but other ambiguities (H, B, V, D) are not allowed. In a phased sequence, ambiguities R,Y,S,W,K,M,B,D,H,V,N,-,?,X are all treated as ambiguities in the usual way.
-If `diploid` option is not specified, it is assumed that all sequences for all species are phased haploid sequences.
-
-###### Example
-```
- species&tree = 4 H C G O
-                  1 1 1 1
-                  (((H,C),G),O);
-```
-
-> phase = 1 0 1 0
-
-The example assumes that the sequences in species H and G are diploid sequences, and species C and O consist of phased haploid sequences.
-
 #### finetune
 
 ```
@@ -144,6 +123,28 @@ Specifies the number of samples to log after the burnin phase. Please note, that
 > nsample = 1000000
 
 #### outfile
+
+#### phase
+
+```
+phase = 0|1  0|1  ...  0|1
+```
+This specifies a switch for each species defined in [species&tree](https://github.com/bpp/bpp/wiki/Control-file-options-reference#speciestree-1), with 1 meaning diploid sequences and 0 phased haploid sequences. 
+
+If the indicator is 1 for a species, **all** sequences from that species are assumed to be diploid unphased. The program does not allow some sequences from a species to be phased sequences while other sequences from the same species to be unphased. In an unphased sequence, a heterozygote site is represented using the ambiguity characters R,Y,S,W,K,M. Characters N,X,- and ? are allowed, but other ambiguities (H, B, V, D) are not allowed. In a phased sequence, ambiguities R,Y,S,W,K,M,B,D,H,V,N,-,?,X are all treated as ambiguities in the usual way.
+If `diploid` option is not specified, it is assumed that all sequences for all species are phased haploid sequences.
+
+###### Example
+```
+ species&tree = 4 H C G O
+                  1 1 1 1
+                  (((H,C),G),O);
+```
+
+> phase = 1 0 1 0
+
+The example assumes that the sequences in species H and G are diploid sequences, and species C and O consist of phased haploid sequences.
+
 #### print
 #### sampfreq
 #### scaling
