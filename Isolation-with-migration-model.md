@@ -38,7 +38,7 @@ typedef struct migbuffer_s
 {
   double time;        /* time of time segment's end */
   long type;          /* type of event */
-  double * mrsum;     /* sum of migration rates for current segment */
+  double * mrsum;     /* sum of migration rates for current time segment (array is of size active_count) */
   long active_count;  /* number of active elements (1 or nloci) -- e.g. nloci if we have variable migration rates */
 } migbuffer_t;
 ```
